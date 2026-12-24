@@ -110,6 +110,13 @@ final class AnalysisEngine: ObservableObject {
         let sig = snapshot.signature()
         let fingerprint = prefs.analysisFingerprint
 
+        // Keep the keyboard's runtime config and knowledge summary in sync
+        // before any early return (filler / cache), so live-mode analysis from
+        // the keyboard uses the same routes and voice settings as the app.
+        let ctx = ContextBuilder.build(snapshot: snapshot, app: app, prefs: prefs)
+        let knowledgeText = ctx.notes.map { "\($0.title): \($0.content)" }.joined(separator: "\n")
+        KeyboardConfigPublisher.publish(from: prefs, knowledgeText: knowledgeText, voiceHint: ctx.voiceHint)
+
         // 0. Filler: a screen of "哈哈 / 嗯 / 收到" costs nothing to dismiss.
         if prefs.skipFiller && FillerFilter.isFiller(snapshot.messages) {
             if Task.isCancelled { return }
@@ -132,7 +139,6 @@ final class AnalysisEngine: ObservableObject {
             return
         }
 
-        let ctx = ContextBuilder.build(snapshot: snapshot, app: app, prefs: prefs)
         let relationship = Self.relationship(for: ctx, base: prefs.relationship)
 
         // Snapshot the configs here, on the main actor, so the requests below

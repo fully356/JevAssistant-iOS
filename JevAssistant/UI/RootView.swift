@@ -6,7 +6,7 @@ struct RootView: View {
     @StateObject private var engine = AnalysisEngine()
     @State private var tab: Tab = .analyze
 
-    enum Tab: Hashable { case analyze, knowledge, settings }
+    enum Tab: Hashable { case analyze, live, knowledge, settings }
 
     var body: some View {
         TabView(selection: $tab) {
@@ -14,6 +14,11 @@ struct RootView: View {
                 .environmentObject(engine)
                 .tabItem { Label("分析", systemImage: "sparkles") }
                 .tag(Tab.analyze)
+
+            LiveView(onAnalyze: { tab = .analyze })
+                .environmentObject(engine)
+                .tabItem { Label("直播", systemImage: "dot.radiowaves.left.and.right") }
+                .tag(Tab.live)
 
             KnowledgeView()
                 .tabItem { Label("知识库", systemImage: "books.vertical") }
@@ -25,6 +30,7 @@ struct RootView: View {
         }
         .onAppear {
             PendingShareWatcher.shared.start(prefs: prefs)
+            KeyboardConfigPublisher.publish(from: prefs)
             applyLaunchTab()
         }
     }
@@ -35,6 +41,7 @@ struct RootView: View {
         let args = ProcessInfo.processInfo.arguments
         guard let i = args.firstIndex(of: "-startTab"), i + 1 < args.count else { return }
         switch args[i + 1] {
+        case "live": tab = .live
         case "knowledge": tab = .knowledge
         case "settings": tab = .settings
         default: tab = .analyze

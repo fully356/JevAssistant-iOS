@@ -59,21 +59,59 @@ targets:
       - target: JevKeyboard
         embed: true
         codeSign: true
+      - target: JevLive
+        embed: true
+        codeSign: true
 
-  # 自定义键盘：候选直接插进当前输入框，不跳 App。
+  # 自定义键盘：候选直接插进当前输入框，不跳 App；直播模式下还能读屏幕快照。
   # 与主 App 共用 App Group 传递候选；免费 Personal Team 实测可签发此权限（2026-12-24）。
   JevKeyboard:
     type: app-extension
     platform: iOS
     sources:
       - path: JevKeyboard
+      # The keyboard runs the same judge/draft/rank clients as the main app
+      # when the user taps 「读屏幕分析」, using config published via App Group.
+      - path: JevAssistant/API/ApiConfig.swift
+      - path: JevAssistant/API/HttpJson.swift
+      - path: JevAssistant/API/JevChatJudge.swift
+      - path: JevAssistant/API/JevQuestions.swift
+      - path: JevAssistant/API/JudgeClient.swift
+      - path: JevAssistant/API/ReplyClient.swift
+      - path: JevAssistant/Models/ChatModels.swift
+      - path: JevAssistant/Models/KbModels.swift
+      - path: JevAssistant/Core/FillerFilter.swift
+      - path: JevAssistant/Core/StyleLibrary.swift
+      - path: JevAssistant/Core/VoiceProfile.swift
       - path: JevAssistant/Core/SharedPayload.swift
+      - path: JevAssistant/Core/KeyboardRuntime.swift
+      - path: JevAssistant/Core/LiveCapture.swift
+      - path: JevAssistant/Core/ChatBubbleLayout.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(JEV_BUNDLE_PREFIX).keyboard
         INFOPLIST_FILE: JevKeyboard/Info.plist
     entitlements:
       path: JevKeyboard/JevKeyboard.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - $(JEV_APP_GROUP)
+
+  # 直播模式广播上传扩展：每 2 秒一帧本地 OCR → 会话门控 → 写 App Group 快照。
+  # 50MB 内存硬顶，绝不在扩展里调 LLM；只有真实用户点系统广播面板才会启动。
+  JevLive:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: JevLive
+      - path: JevAssistant/Core/LiveCapture.swift
+      - path: JevAssistant/Core/ChatBubbleLayout.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(JEV_BUNDLE_PREFIX).live
+        INFOPLIST_FILE: JevLive/Info.plist
+    entitlements:
+      path: JevLive/JevLive.entitlements
       properties:
         com.apple.security.application-groups:
           - $(JEV_APP_GROUP)

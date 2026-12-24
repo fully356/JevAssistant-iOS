@@ -8,7 +8,7 @@ import Foundation
 /// is what lets the network work stay off the main thread without the clients
 /// reaching back into observable state — and it means a change to the settings
 /// mid-flight cannot alter a request that is already being assembled.
-struct JudgeConfig {
+struct JudgeConfig: Codable {
     var endpoint: String
     var key: String
     var model: String
@@ -19,7 +19,7 @@ struct JudgeConfig {
     /// OpenAI-compatible chat endpoint is prompted for the same answers and is
     /// noticeably less reliable. The mode is explicit rather than sniffed from
     /// the URL so the user can see which one they are running.
-    enum Mode: String, CaseIterable, Identifiable {
+    enum Mode: String, CaseIterable, Identifiable, Codable {
         case jevDecisions
         case chatCompletions
 
@@ -35,7 +35,7 @@ struct JudgeConfig {
     var isUsable: Bool { !key.isEmpty && !endpoint.isEmpty && !model.isEmpty }
 }
 
-struct ReplyConfig {
+struct ReplyConfig: Codable {
     var endpoint: String
     var key: String
     var model: String
@@ -44,27 +44,10 @@ struct ReplyConfig {
     var isUsable: Bool { !key.isEmpty && !endpoint.isEmpty && !model.isEmpty }
 }
 
-struct VisionConfig {
+struct VisionConfig: Codable {
     var endpoint: String
     var key: String
     var model: String
 
     var isUsable: Bool { !key.isEmpty && !endpoint.isEmpty && !model.isEmpty }
-}
-
-@MainActor
-extension Prefs {
-    var judgeConfig: JudgeConfig {
-        JudgeConfig(endpoint: judgeEndpoint(), key: judgeKey, model: judgeModel,
-                    mode: JudgeConfig.Mode(rawValue: judgeMode) ?? .jevDecisions)
-    }
-
-    var replyConfig: ReplyConfig {
-        ReplyConfig(endpoint: replyEndpoint(), key: effectiveReplyKey,
-                    model: replyModel, historyCount: contextHistoryCount)
-    }
-
-    var visionConfig: VisionConfig {
-        VisionConfig(endpoint: visionEndpoint(), key: effectiveVisionKey, model: visionModel)
-    }
 }

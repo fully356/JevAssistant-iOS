@@ -7,50 +7,74 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		040F6D144CF2382EFA0413F5 /* HttpJson.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC7A2119F65BDDAEFB39FCF4 /* HttpJson.swift */; };
 		04EDFC2C9B1AB5E07210B5E4 /* PendingShareWatcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 156B171C291D3A9E7CC26D52 /* PendingShareWatcherTests.swift */; };
+		07FA4B472C638C350918EF4B /* LiveCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FE2D7745301385C6DD1003E /* LiveCapture.swift */; };
 		0DCA6CE91FDFD69C0465B648 /* KbStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD79E75EB136238A6AFCDFEA /* KbStore.swift */; };
 		0E065B0D232CA6C1A4BD689F /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87D48E60EAFD71B4D3CAB75C /* KeyboardViewController.swift */; };
 		14CC1ED0C380A7418DA6558D /* ReplyClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E5687CB5F1ADF68D2F0D4F9 /* ReplyClient.swift */; };
 		168AC60B5DD908825591A84E /* SharedPayloadTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4573DB2916B2566155E55581 /* SharedPayloadTests.swift */; };
+		17022491455447CADF1D3F16 /* ChatBubbleLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5077020491B2E8F5C9864F7 /* ChatBubbleLayout.swift */; };
 		17469C6FA0A30A860D011490 /* JevQuestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F157DAABDD2854B50189CC30 /* JevQuestions.swift */; };
+		1842DC12D094FE73E5C7923B /* ChatBubbleLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5077020491B2E8F5C9864F7 /* ChatBubbleLayout.swift */; };
+		1D43A49864CF2AD03D5BAD63 /* ChatBubbleLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5077020491B2E8F5C9864F7 /* ChatBubbleLayout.swift */; };
 		20290CFD2DF888F19C6D586C /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DE01E1AC6564703BD8292B5 /* ResultView.swift */; };
+		21DD7FC96727F1BDED77C3C1 /* LiveBroadcastHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1868151EE862DFB9D411F11 /* LiveBroadcastHandler.swift */; };
 		233DF6EDD28B22C1E431D662 /* ChatTextParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522F574EFB288902268EDC9F /* ChatTextParserTests.swift */; };
 		28C94CBE6E38103F636ED0B8 /* ScreenshotOCRTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E24597622BF57070526369D /* ScreenshotOCRTests.swift */; };
 		28DD3E9FE65AF696EE4D35A6 /* SigningStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDD6CD72A6374D5A438F5CE7 /* SigningStatus.swift */; };
+		295764A1049B90C104C93998 /* ApiConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5898FCC43F94BFA0D030CEBA /* ApiConfig.swift */; };
+		2C579853059848DD3A7F8C10 /* LiveCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C24DFE15923383B357E6C367 /* LiveCaptureTests.swift */; };
 		31F2BC326C7E1F119E9742DE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5B31798B32149BB02B388AB9 /* Assets.xcassets */; };
 		3207DF46E55E83BA3074316D /* Prefs.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5A0ABEE29819911B14FE23A /* Prefs.swift */; };
 		364E46F392E081FBDD8B4C6D /* FillerFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = D05D30D56369849B0A84DB8C /* FillerFilter.swift */; };
 		3B34DF07342113643204715F /* JudgeClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41A9CF6519F42C41D4E13B7F /* JudgeClient.swift */; };
+		3B9DAEC9F2A6865A18863142 /* LiveCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FE2D7745301385C6DD1003E /* LiveCapture.swift */; };
+		3D9208EC01A994502B9BAA60 /* FillerFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = D05D30D56369849B0A84DB8C /* FillerFilter.swift */; };
+		3E260EDCA7BB5B1845A86372 /* KeyboardRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00DE1873A95585E8345F3658 /* KeyboardRuntime.swift */; };
 		4126692150C027FC8F2802B0 /* KbStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6B7CC809123365AFCD26672 /* KbStoreTests.swift */; };
 		457C347149FAD9FF7A89DEE6 /* ApiConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5898FCC43F94BFA0D030CEBA /* ApiConfig.swift */; };
 		504C576B665FD6FCF9FB83D9 /* AnalysisEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FDD4D903029F053DACF9A30 /* AnalysisEngineTests.swift */; };
 		509CE823C00E88F8C2655870 /* KbModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3697DB2F89E8015D0244B5D0 /* KbModels.swift */; };
+		5601FF75F8B4E24115FB8925 /* VoiceProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58287DDCB93C8A47BD1CEF2F /* VoiceProfile.swift */; };
 		5B9BEE5B7CDADBDF298D22C5 /* JevIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E97440674A2C534E4A0D910 /* JevIntents.swift */; };
 		5E90416677E78DEF7CC812CC /* BackupViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 180393E745747300BF666579 /* BackupViews.swift */; };
 		635BC711D291A1436CC84F97 /* PendingShareWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1900251453D57ABF418EDC2E /* PendingShareWatcher.swift */; };
 		66481AEA76E24224B1D7CFA6 /* AnalysisEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1200743B01626BBA7F846FF4 /* AnalysisEngine.swift */; };
+		6B54A0B1A2AA9927C53E200F /* KeyboardConfigPublisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED3D5C890A5499C5407804A2 /* KeyboardConfigPublisher.swift */; };
+		6B89B88C134C86DEA398343D /* KeyboardRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00DE1873A95585E8345F3658 /* KeyboardRuntime.swift */; };
+		6B918766AF7DA8B9A0AB9F7D /* ChatModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4A216A193C0BE43F2D398F /* ChatModels.swift */; };
 		6E53040C7FA9EF0708AFF575 /* ScreenshotOCR.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F3A319F380C6C975790DB36 /* ScreenshotOCR.swift */; };
 		7057EEF99349F22BCE5F1063 /* SharedPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8128B8852A79DFE164479ACB /* SharedPayload.swift */; };
 		7668B667000D131AE5B8CA96 /* PasteboardTextTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FEF896B1B69155920A331A4 /* PasteboardTextTests.swift */; };
+		77379B88119E7A02B1769DA7 /* ReplyClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E5687CB5F1ADF68D2F0D4F9 /* ReplyClient.swift */; };
+		77E7518ED2BC1C5AE732DDC6 /* StyleLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607F59355C31F0309279D035 /* StyleLibrary.swift */; };
 		7E465C6D01307F4AC81E60D2 /* ShareHandoff.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C2FAC17F8895E89DDB8B59A /* ShareHandoff.swift */; };
 		7F35497F9FA164E9F1323B23 /* JevQuestionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C81F302B4EE2C7601F411A6 /* JevQuestionsTests.swift */; };
 		7F9827D205082E5CC3DCE2C3 /* VoiceProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58287DDCB93C8A47BD1CEF2F /* VoiceProfile.swift */; };
 		81C8242DB327DB202EE500E7 /* AnalysisCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BF0EBC6C302C38C239FCFAA /* AnalysisCache.swift */; };
 		8A29789A7FF8E7EBD1ABBF89 /* KnowledgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3340CEA5642AD3592447E525 /* KnowledgeView.swift */; };
 		910B763BD5EAF350639083C2 /* ShareHandoffTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72214F7D0C911144B6543E9B /* ShareHandoffTests.swift */; };
+		977A49D64C0501B37751ADFF /* LiveCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FE2D7745301385C6DD1003E /* LiveCapture.swift */; };
 		A0472964C70874E42162D975 /* ChatTextParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 366012DC7775FAE08CD88E2B /* ChatTextParser.swift */; };
 		A7F7F718D85CC6C19C34C4D2 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7D95E0FB785002C48ACE11A /* Theme.swift */; };
+		A987D00CBCCC651131F35F95 /* JudgeClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41A9CF6519F42C41D4E13B7F /* JudgeClient.swift */; };
 		AE0B9950218DD32DC98E5924 /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0FB03A96A81A1FB3684535F /* Keychain.swift */; };
 		B03D778D5B730DF555907DD3 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34F7DEE4049051024F55F7B7 /* SettingsView.swift */; };
+		B17B6640C8F8158F7E40AA1D /* JevLive.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 423B4CF79884D4735626D901 /* JevLive.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		B3026B6F1B1A82C4CC1B2919 /* DraftingEnhancementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC28EBAE39E670B4322C6663 /* DraftingEnhancementTests.swift */; };
+		B4DB8844C958F090482F52DA /* JevChatJudge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B765B7F431A1162E095359D5 /* JevChatJudge.swift */; };
 		B555E185E7E7E7E4BC6F0C79 /* EnhancementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22998B0C84894BF59A2B8D9A /* EnhancementTests.swift */; };
 		B5B04020C45CE3EB46410408 /* StyleLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607F59355C31F0309279D035 /* StyleLibrary.swift */; };
 		BCFD2A8CEDB9E44450B5AA2E /* JevKeyboard.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E113FF574AECBD75578B5780 /* JevKeyboard.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		BD91B0ABD86523CC7C90F8AD /* JevQuestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F157DAABDD2854B50189CC30 /* JevQuestions.swift */; };
 		BFBA332E9914FCFC75A0B399 /* ContextBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55D72470C2FB51981716BFC9 /* ContextBuilder.swift */; };
 		C0B75BF5BF0EE4656AB6DE08 /* PasteboardText.swift in Sources */ = {isa = PBXBuildFile; fileRef = A40F6E282826352A264D1B95 /* PasteboardText.swift */; };
 		C72867EBF4B8AE71D296C3D2 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 354FB3AA29567CBDB2F903B8 /* ShareViewController.swift */; };
 		C879E47FE999DD0A76151650 /* ShareHandoff.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C2FAC17F8895E89DDB8B59A /* ShareHandoff.swift */; };
+		CACFD4EF1332444980012F03 /* KbModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3697DB2F89E8015D0244B5D0 /* KbModels.swift */; };
 		CB0B995CF1592ADB1624306C /* SharedPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8128B8852A79DFE164479ACB /* SharedPayload.swift */; };
+		CEE34E9B9FAC151C63CD4781 /* LiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 426EF8A16DBBE682F58F37B5 /* LiveView.swift */; };
 		D121F7D406C4434D7B9A8B79 /* JevShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DA89EB96CC8A6912D3516BE4 /* JevShare.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		D6782268CEC8CBD8E0301641 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C1E0EE23FA94757B1286E46 /* RootView.swift */; };
 		DC8B5E4EECF9C7D1BEA7FB03 /* HttpJson.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC7A2119F65BDDAEFB39FCF4 /* HttpJson.swift */; };
@@ -87,6 +111,13 @@
 			remoteGlobalIDString = 1F89ED70C5322E30FD81287D;
 			remoteInfo = JevShare;
 		};
+		D5894C192FD673A162133F1D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4686F447527749C987C679AC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3EEB4521481DBF1D57DBA50E;
+			remoteInfo = JevLive;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -98,6 +129,7 @@
 			files = (
 				D121F7D406C4434D7B9A8B79 /* JevShare.appex in Embed Foundation Extensions */,
 				BCFD2A8CEDB9E44450B5AA2E /* JevKeyboard.appex in Embed Foundation Extensions */,
+				B17B6640C8F8158F7E40AA1D /* JevLive.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -105,6 +137,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		00DE1873A95585E8345F3658 /* KeyboardRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardRuntime.swift; sourceTree = "<group>"; };
 		051CF0EF26F5F28305428672 /* VisionClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionClient.swift; sourceTree = "<group>"; };
 		0C2FAC17F8895E89DDB8B59A /* ShareHandoff.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareHandoff.swift; sourceTree = "<group>"; };
 		0C81F302B4EE2C7601F411A6 /* JevQuestionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JevQuestionsTests.swift; sourceTree = "<group>"; };
@@ -128,6 +161,8 @@
 		3CABAB3350326F3D0047BCF5 /* JevAssistant.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = JevAssistant.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3FEF896B1B69155920A331A4 /* PasteboardTextTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteboardTextTests.swift; sourceTree = "<group>"; };
 		41A9CF6519F42C41D4E13B7F /* JudgeClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JudgeClient.swift; sourceTree = "<group>"; };
+		423B4CF79884D4735626D901 /* JevLive.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = JevLive.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		426EF8A16DBBE682F58F37B5 /* LiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveView.swift; sourceTree = "<group>"; };
 		4573DB2916B2566155E55581 /* SharedPayloadTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedPayloadTests.swift; sourceTree = "<group>"; };
 		4F3A319F380C6C975790DB36 /* ScreenshotOCR.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotOCR.swift; sourceTree = "<group>"; };
 		522F574EFB288902268EDC9F /* ChatTextParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatTextParserTests.swift; sourceTree = "<group>"; };
@@ -138,6 +173,7 @@
 		607F59355C31F0309279D035 /* StyleLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleLibrary.swift; sourceTree = "<group>"; };
 		72214F7D0C911144B6543E9B /* ShareHandoffTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareHandoffTests.swift; sourceTree = "<group>"; };
 		79416382B2C2E153D6E8AEB7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7FE2D7745301385C6DD1003E /* LiveCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveCapture.swift; sourceTree = "<group>"; };
 		8128B8852A79DFE164479ACB /* SharedPayload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedPayload.swift; sourceTree = "<group>"; };
 		856224026205629586E2D2E0 /* JevChatJudgeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JevChatJudgeTests.swift; sourceTree = "<group>"; };
 		87D48E60EAFD71B4D3CAB75C /* KeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardViewController.swift; sourceTree = "<group>"; };
@@ -146,13 +182,16 @@
 		A0FB03A96A81A1FB3684535F /* Keychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
 		A40F6E282826352A264D1B95 /* PasteboardText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteboardText.swift; sourceTree = "<group>"; };
 		A8BCE9DFBDA42105BD0336F8 /* JevAssistantTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = JevAssistantTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		ACDF8BB30DFECDF6AE7703C6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		AD79E75EB136238A6AFCDFEA /* KbStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KbStore.swift; sourceTree = "<group>"; };
+		B1868151EE862DFB9D411F11 /* LiveBroadcastHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveBroadcastHandler.swift; sourceTree = "<group>"; };
 		B5A0ABEE29819911B14FE23A /* Prefs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Prefs.swift; sourceTree = "<group>"; };
 		B765B7F431A1162E095359D5 /* JevChatJudge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JevChatJudge.swift; sourceTree = "<group>"; };
 		B7AF28B2EDE4BBC57F001322 /* AnalyzeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyzeView.swift; sourceTree = "<group>"; };
 		BB4A216A193C0BE43F2D398F /* ChatModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatModels.swift; sourceTree = "<group>"; };
 		BC28EBAE39E670B4322C6663 /* DraftingEnhancementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DraftingEnhancementTests.swift; sourceTree = "<group>"; };
 		BDD6CD72A6374D5A438F5CE7 /* SigningStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SigningStatus.swift; sourceTree = "<group>"; };
+		C24DFE15923383B357E6C367 /* LiveCaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveCaptureTests.swift; sourceTree = "<group>"; };
 		C7D95E0FB785002C48ACE11A /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		D05D30D56369849B0A84DB8C /* FillerFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FillerFilter.swift; sourceTree = "<group>"; };
 		D1F1725AB23D2E5928290850 /* JevKeyboard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = JevKeyboard.entitlements; sourceTree = "<group>"; };
@@ -161,10 +200,13 @@
 		DB45C134BED5FAB98742D38F /* BackupService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupService.swift; sourceTree = "<group>"; };
 		E0D2481B35DB7C17F61198AB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		E113FF574AECBD75578B5780 /* JevKeyboard.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = JevKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E5077020491B2E8F5C9864F7 /* ChatBubbleLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatBubbleLayout.swift; sourceTree = "<group>"; };
 		EC7A2119F65BDDAEFB39FCF4 /* HttpJson.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HttpJson.swift; sourceTree = "<group>"; };
+		ED3D5C890A5499C5407804A2 /* KeyboardConfigPublisher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardConfigPublisher.swift; sourceTree = "<group>"; };
 		F157DAABDD2854B50189CC30 /* JevQuestions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JevQuestions.swift; sourceTree = "<group>"; };
 		F4F108CE36AD6ADAC5A0D3CB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		F6B7CC809123365AFCD26672 /* KbStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KbStoreTests.swift; sourceTree = "<group>"; };
+		F75219BC82E8EF389303B3E3 /* JevLive.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = JevLive.entitlements; sourceTree = "<group>"; };
 		FA65B9CCDC7000C88D82F0C0 /* SigningStatusTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SigningStatusTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -197,12 +239,23 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
+		4278C873FBFDF5477432CDA1 /* JevLive */ = {
+			isa = PBXGroup;
+			children = (
+				ACDF8BB30DFECDF6AE7703C6 /* Info.plist */,
+				F75219BC82E8EF389303B3E3 /* JevLive.entitlements */,
+				B1868151EE862DFB9D411F11 /* LiveBroadcastHandler.swift */,
+			);
+			path = JevLive;
+			sourceTree = "<group>";
+		};
 		60F5AF1100791158E4CBE5B9 /* UI */ = {
 			isa = PBXGroup;
 			children = (
 				B7AF28B2EDE4BBC57F001322 /* AnalyzeView.swift */,
 				180393E745747300BF666579 /* BackupViews.swift */,
 				3340CEA5642AD3592447E525 /* KnowledgeView.swift */,
+				426EF8A16DBBE682F58F37B5 /* LiveView.swift */,
 				0DE01E1AC6564703BD8292B5 /* ResultView.swift */,
 				2C1E0EE23FA94757B1286E46 /* RootView.swift */,
 				34F7DEE4049051024F55F7B7 /* SettingsView.swift */,
@@ -234,6 +287,7 @@
 				3CABAB3350326F3D0047BCF5 /* JevAssistant.app */,
 				A8BCE9DFBDA42105BD0336F8 /* JevAssistantTests.xctest */,
 				E113FF574AECBD75578B5780 /* JevKeyboard.appex */,
+				423B4CF79884D4735626D901 /* JevLive.appex */,
 				DA89EB96CC8A6912D3516BE4 /* JevShare.appex */,
 			);
 			name = Products;
@@ -268,6 +322,7 @@
 				6ABD23FFC02F80D9622502A1 /* JevAssistant */,
 				C51338DCD0F9D5AA4C204929 /* JevAssistantTests */,
 				1A6BCD783058C78C9F64D1F1 /* JevKeyboard */,
+				4278C873FBFDF5477432CDA1 /* JevLive */,
 				0F463698EA56BCECDB46F1F8 /* JevShare */,
 				817D65F32E88E494BAB83D57 /* Products */,
 			);
@@ -283,6 +338,7 @@
 				856224026205629586E2D2E0 /* JevChatJudgeTests.swift */,
 				0C81F302B4EE2C7601F411A6 /* JevQuestionsTests.swift */,
 				F6B7CC809123365AFCD26672 /* KbStoreTests.swift */,
+				C24DFE15923383B357E6C367 /* LiveCaptureTests.swift */,
 				3FEF896B1B69155920A331A4 /* PasteboardTextTests.swift */,
 				156B171C291D3A9E7CC26D52 /* PendingShareWatcherTests.swift */,
 				8E24597622BF57070526369D /* ScreenshotOCRTests.swift */,
@@ -299,11 +355,15 @@
 				8BF0EBC6C302C38C239FCFAA /* AnalysisCache.swift */,
 				1200743B01626BBA7F846FF4 /* AnalysisEngine.swift */,
 				DB45C134BED5FAB98742D38F /* BackupService.swift */,
+				E5077020491B2E8F5C9864F7 /* ChatBubbleLayout.swift */,
 				55D72470C2FB51981716BFC9 /* ContextBuilder.swift */,
 				D05D30D56369849B0A84DB8C /* FillerFilter.swift */,
 				0E97440674A2C534E4A0D910 /* JevIntents.swift */,
 				AD79E75EB136238A6AFCDFEA /* KbStore.swift */,
+				ED3D5C890A5499C5407804A2 /* KeyboardConfigPublisher.swift */,
+				00DE1873A95585E8345F3658 /* KeyboardRuntime.swift */,
 				A0FB03A96A81A1FB3684535F /* Keychain.swift */,
+				7FE2D7745301385C6DD1003E /* LiveCapture.swift */,
 				A40F6E282826352A264D1B95 /* PasteboardText.swift */,
 				1900251453D57ABF418EDC2E /* PendingShareWatcher.swift */,
 				B5A0ABEE29819911B14FE23A /* Prefs.swift */,
@@ -334,6 +394,23 @@
 			);
 			productName = JevShare;
 			productReference = DA89EB96CC8A6912D3516BE4 /* JevShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		3EEB4521481DBF1D57DBA50E /* JevLive */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F32EC7D7350905455AEA833F /* Build configuration list for PBXNativeTarget "JevLive" */;
+			buildPhases = (
+				9FEFE7B47AB6D74E67FCF3FF /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = JevLive;
+			packageProductDependencies = (
+			);
+			productName = JevLive;
+			productReference = 423B4CF79884D4735626D901 /* JevLive.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 		3FB4B41CBCF4521A3F510349 /* JevAssistantTests */ = {
@@ -384,6 +461,7 @@
 			dependencies = (
 				DB559A23393AF2A098C091A9 /* PBXTargetDependency */,
 				CA1C05A194ADD8F670384451 /* PBXTargetDependency */,
+				EB2F84F20B54B2281ADF74A4 /* PBXTargetDependency */,
 			);
 			name = JevAssistant;
 			packageProductDependencies = (
@@ -402,6 +480,10 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					1F89ED70C5322E30FD81287D = {
+						DevelopmentTeam = S3A5CC7C4C;
+						ProvisioningStyle = Automatic;
+					};
+					3EEB4521481DBF1D57DBA50E = {
 						DevelopmentTeam = S3A5CC7C4C;
 						ProvisioningStyle = Automatic;
 					};
@@ -436,6 +518,7 @@
 				AC4C4C4C809927D4C3BF1A30 /* JevAssistant */,
 				3FB4B41CBCF4521A3F510349 /* JevAssistantTests */,
 				67E14BDEE5215EB2AF46CBC2 /* JevKeyboard */,
+				3EEB4521481DBF1D57DBA50E /* JevLive */,
 				1F89ED70C5322E30FD81287D /* JevShare */,
 			);
 		};
@@ -464,6 +547,7 @@
 				EC5D06E08248DCA29859BD9F /* JevChatJudgeTests.swift in Sources */,
 				7F35497F9FA164E9F1323B23 /* JevQuestionsTests.swift in Sources */,
 				4126692150C027FC8F2802B0 /* KbStoreTests.swift in Sources */,
+				2C579853059848DD3A7F8C10 /* LiveCaptureTests.swift in Sources */,
 				7668B667000D131AE5B8CA96 /* PasteboardTextTests.swift in Sources */,
 				04EDFC2C9B1AB5E07210B5E4 /* PendingShareWatcherTests.swift in Sources */,
 				28C94CBE6E38103F636ED0B8 /* ScreenshotOCRTests.swift in Sources */,
@@ -483,6 +567,7 @@
 				457C347149FAD9FF7A89DEE6 /* ApiConfig.swift in Sources */,
 				E25A3765CAFC1557FB04FDA6 /* BackupService.swift in Sources */,
 				5E90416677E78DEF7CC812CC /* BackupViews.swift in Sources */,
+				17022491455447CADF1D3F16 /* ChatBubbleLayout.swift in Sources */,
 				DE5C9631F298811564638493 /* ChatModels.swift in Sources */,
 				A0472964C70874E42162D975 /* ChatTextParser.swift in Sources */,
 				BFBA332E9914FCFC75A0B399 /* ContextBuilder.swift in Sources */,
@@ -495,8 +580,12 @@
 				3B34DF07342113643204715F /* JudgeClient.swift in Sources */,
 				509CE823C00E88F8C2655870 /* KbModels.swift in Sources */,
 				0DCA6CE91FDFD69C0465B648 /* KbStore.swift in Sources */,
+				6B54A0B1A2AA9927C53E200F /* KeyboardConfigPublisher.swift in Sources */,
+				3E260EDCA7BB5B1845A86372 /* KeyboardRuntime.swift in Sources */,
 				AE0B9950218DD32DC98E5924 /* Keychain.swift in Sources */,
 				8A29789A7FF8E7EBD1ABBF89 /* KnowledgeView.swift in Sources */,
+				977A49D64C0501B37751ADFF /* LiveCapture.swift in Sources */,
+				CEE34E9B9FAC151C63CD4781 /* LiveView.swift in Sources */,
 				C0B75BF5BF0EE4656AB6DE08 /* PasteboardText.swift in Sources */,
 				635BC711D291A1436CC84F97 /* PendingShareWatcher.swift in Sources */,
 				3207DF46E55E83BA3074316D /* Prefs.swift in Sources */,
@@ -516,12 +605,36 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		9FEFE7B47AB6D74E67FCF3FF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1D43A49864CF2AD03D5BAD63 /* ChatBubbleLayout.swift in Sources */,
+				21DD7FC96727F1BDED77C3C1 /* LiveBroadcastHandler.swift in Sources */,
+				07FA4B472C638C350918EF4B /* LiveCapture.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		B2F637EE6ECA4213F687AC8E /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				295764A1049B90C104C93998 /* ApiConfig.swift in Sources */,
+				1842DC12D094FE73E5C7923B /* ChatBubbleLayout.swift in Sources */,
+				6B918766AF7DA8B9A0AB9F7D /* ChatModels.swift in Sources */,
+				3D9208EC01A994502B9BAA60 /* FillerFilter.swift in Sources */,
+				040F6D144CF2382EFA0413F5 /* HttpJson.swift in Sources */,
+				B4DB8844C958F090482F52DA /* JevChatJudge.swift in Sources */,
+				BD91B0ABD86523CC7C90F8AD /* JevQuestions.swift in Sources */,
+				A987D00CBCCC651131F35F95 /* JudgeClient.swift in Sources */,
+				CACFD4EF1332444980012F03 /* KbModels.swift in Sources */,
+				6B89B88C134C86DEA398343D /* KeyboardRuntime.swift in Sources */,
 				0E065B0D232CA6C1A4BD689F /* KeyboardViewController.swift in Sources */,
+				3B9DAEC9F2A6865A18863142 /* LiveCapture.swift in Sources */,
+				77379B88119E7A02B1769DA7 /* ReplyClient.swift in Sources */,
 				7057EEF99349F22BCE5F1063 /* SharedPayload.swift in Sources */,
+				77E7518ED2BC1C5AE732DDC6 /* StyleLibrary.swift in Sources */,
+				5601FF75F8B4E24115FB8925 /* VoiceProfile.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -551,6 +664,11 @@
 			isa = PBXTargetDependency;
 			target = 1F89ED70C5322E30FD81287D /* JevShare */;
 			targetProxy = 3A775010E54514A4BC879852 /* PBXContainerItemProxy */;
+		};
+		EB2F84F20B54B2281ADF74A4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3EEB4521481DBF1D57DBA50E /* JevLive */;
+			targetProxy = D5894C192FD673A162133F1D /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -709,6 +827,22 @@
 			};
 			name = Release;
 		};
+		51F66DFA9ED2F0C1E00FFB23 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = JevLive/JevLive.entitlements;
+				INFOPLIST_FILE = JevLive/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(JEV_BUNDLE_PREFIX).live";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		61D97F1A391CF87F2D7330A9 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -805,6 +939,22 @@
 			};
 			name = Release;
 		};
+		EF0EB410E41AD793C495E855 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = JevLive/JevLive.entitlements;
+				INFOPLIST_FILE = JevLive/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(JEV_BUNDLE_PREFIX).live";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		F5F18785202075D2F48A7B11 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -866,6 +1016,15 @@
 			buildConfigurations = (
 				33BC3175721BF6D97A308C40 /* Debug */,
 				63F79584A092C0563550E3B5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F32EC7D7350905455AEA833F /* Build configuration list for PBXNativeTarget "JevLive" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				51F66DFA9ED2F0C1E00FFB23 /* Debug */,
+				EF0EB410E41AD793C495E855 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

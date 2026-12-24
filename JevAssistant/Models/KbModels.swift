@@ -6,9 +6,18 @@ import Foundation
 /// network, no export. The user can wipe all of it from settings, which deletes
 /// that directory and nothing else (API keys live in the Keychain and survive).
 
+/// Short unique IDs, shared by the knowledge base and the keyboard runtime.
+/// Kept free of `KbStore` so this model file can compile into the keyboard
+/// extension as well as the main app.
+enum KbId {
+    static func make() -> String {
+        String(UUID().uuidString.replacingOccurrences(of: "-", with: "").prefix(12))
+    }
+}
+
 /// One free-text knowledge note the user maintains by hand.
 struct Note: Codable, Identifiable, Hashable {
-    var id: String = KbStore.newId()
+    var id: String = KbId.make()
     var title: String = ""
     var content: String = ""
     var tags: [String] = []
@@ -22,7 +31,7 @@ struct Note: Codable, Identifiable, Hashable {
 /// cross-app: the same person shows up under different conversation titles in
 /// WeChat / QQ / Feishu, and each of those titles can be listed here.
 struct Contact: Codable, Identifiable, Hashable {
-    var id: String = KbStore.newId()
+    var id: String = KbId.make()
     var name: String = ""
     var aliases: [String] = []
     /// Chat apps this contact has been seen in (display only on iOS).

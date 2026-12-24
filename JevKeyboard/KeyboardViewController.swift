@@ -7,19 +7,29 @@ import UIKit
 /// one sanctioned path across it: it runs inside the host app's text input
 /// session and may call `textDocumentProxy.insertText`.
 ///
-/// So the flow is: analyze in the app → ranked candidates land in the App Group
-/// → user switches to this keyboard in the chat → taps a candidate → the text
-/// is inserted into the chat's input box. It only ever INSERTS. There is no
-/// send button here, and there will not be one.
+/// Two ways to get candidates:
+///   · Main app analyzed a paste / screenshot → ranked candidates land in the
+///     App Group → tap a card to insert.
+///   · Live mode → broadcast extension OCRs the screen into a snapshot → tap
+///     「读屏幕分析」 → the keyboard runs the same judge/draft/rank pipeline
+///     (using config published by the main app) and shows candidates inline.
+/// It only ever INSERTS. There is no send button here, and there will not be one.
 class KeyboardViewController: UIInputViewController {
 
     private let headerLabel = UILabel()
+    private let statusLabel = UILabel()
+    private let liveStack = UIStackView()
     private let stack = UIStackView()
     private let scroll = UIScrollView()
     private let emptyLabel = UILabel()
     private let nextKeyboardButton = UIButton(type: .system)
+    private var heightConstraint: NSLayoutConstraint!
 
     private var replies: [SharedPayload.KeyboardReply] = []
+    private var liveTargets: [String] = []
+    private var lastSignature = ""
+    private var analyzing = false
+    private var pollTimer: Timer?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -29,6 +39,48 @@ class KeyboardViewController: UIInputViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         reload()
+        startPolling()
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        reportPanelHeight()
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        pollTimer?.invalidate()
+        pollTimer = nil
+    }
+
+    // MARK: - Data
+
+    private func startPolling() {
+        pollTimer?.invalidate()
+        pollTimer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { [weak self] _ in
+            self?.tick()
+        }
+    }
+
+    private func tick() {
+        reportPanelHeight()
+        let snap = LiveStore.load()
+        let fresh = snap.map(LiveStore.isFresh) ?? false
+        let primary = fresh ? (snap?.latestIncoming ?? snap?.recent.first) : nil
+        let targets = fresh ? Array((snap?.recent ?? []).prefix(3)) : []
+        let sig = "\(fresh)|\(primary ?? "-")|\(targets.joined(separator: "||"))|\(analyzing)"
+        guard sig != lastSignature else { return }
+        lastSignature = sig
+        liveTargets = targets
+        reload()
+    }
+
+    /// Tell the broadcast extension how much of the screen the keyboard covers,
+    /// so it can raise the bottom crop and avoid OCR-ing our own buttons.
+    private func reportPanelHeight() {
+        let screenH = UIScreen.main.bounds.height
+        guard screenH > 0 else { return }
+        LiveStore.setKeyboardPanel(fraction: Double(view.frame.height / screenH))
     }
 
     // MARK: - UI
@@ -36,11 +88,15 @@ class KeyboardViewController: UIInputViewController {
     private func buildUI() {
         view.backgroundColor = UIColor.secondarySystemBackground
 
-        // Header: what the keyboard is showing, plus the way out to another keyboard.
         headerLabel.font = .preferredFont(forTextStyle: .caption1)
         headerLabel.textColor = .secondaryLabel
         headerLabel.numberOfLines = 1
         headerLabel.translatesAutoresizingMaskIntoConstraints = false
+
+        statusLabel.font = .preferredFont(forTextStyle: .caption2)
+        statusLabel.textColor = .tertiaryLabel
+        statusLabel.numberOfLines = 1
+        statusLabel.translatesAutoresizingMaskIntoConstraints = false
 
         nextKeyboardButton.setImage(UIImage(systemName: "globe"), for: .normal)
         nextKeyboardButton.addTarget(self, action: #selector(advanceToNextInputMode), for: .touchUpInside)
@@ -51,7 +107,10 @@ class KeyboardViewController: UIInputViewController {
         header.addSubview(headerLabel)
         header.addSubview(nextKeyboardButton)
 
-        // The candidate bar.
+        liveStack.axis = .vertical
+        liveStack.spacing = 5
+        liveStack.translatesAutoresizingMaskIntoConstraints = false
+
         stack.axis = .horizontal
         stack.spacing = 8
         stack.alignment = .fill
@@ -67,15 +126,17 @@ class KeyboardViewController: UIInputViewController {
         emptyLabel.translatesAutoresizingMaskIntoConstraints = false
 
         view.addSubview(header)
+        view.addSubview(statusLabel)
+        view.addSubview(liveStack)
         view.addSubview(scroll)
         view.addSubview(emptyLabel)
 
-        let height = view.heightAnchor.constraint(equalToConstant: 132)
-        height.priority = .defaultHigh
+        heightConstraint = view.heightAnchor.constraint(equalToConstant: 132)
+        heightConstraint.priority = .defaultHigh
 
         NSLayoutConstraint.activate([
-            height,
-            header.topAnchor.constraint(equalTo: view.topAnchor, constant: 6),
+            heightConstraint,
+            header.topAnchor.constraint(equalTo: view.topAnchor, constant: 5),
             header.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 12),
             header.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -12),
             header.heightAnchor.constraint(equalToConstant: 22),
@@ -88,7 +149,15 @@ class KeyboardViewController: UIInputViewController {
             nextKeyboardButton.centerYAnchor.constraint(equalTo: header.centerYAnchor),
             nextKeyboardButton.widthAnchor.constraint(equalToConstant: 32),
 
-            scroll.topAnchor.constraint(equalTo: header.bottomAnchor, constant: 6),
+            statusLabel.topAnchor.constraint(equalTo: header.bottomAnchor, constant: 1),
+            statusLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 12),
+            statusLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -12),
+
+            liveStack.topAnchor.constraint(equalTo: statusLabel.bottomAnchor, constant: 4),
+            liveStack.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 10),
+            liveStack.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -10),
+
+            scroll.topAnchor.constraint(equalTo: liveStack.bottomAnchor, constant: 4),
             scroll.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             scroll.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             scroll.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -8),
@@ -106,22 +175,38 @@ class KeyboardViewController: UIInputViewController {
         ])
     }
 
-    // MARK: - Data
-
     private func reload() {
         let (items, analysisLine, age) = SharedPayload.replies()
-        // Candidates older than two hours are stale — the conversation has moved
-        // on, and inserting a reply drafted for a different moment is worse than
-        // showing nothing.
         let fresh = age < 7200
         replies = fresh ? items : []
+
+        liveStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
+        let listening = LiveStore.isListening
+        if analyzing {
+            statusLabel.text = "直播监听中 · 正在分析屏幕对话…"
+        } else if !liveTargets.isEmpty {
+            statusLabel.text = "直播监听中 · 免复制，点上面的按钮直接分析"
+        } else if listening {
+            statusLabel.text = "直播监听中 · 还没读到对方的新消息，回聊天界面停一两秒"
+        } else {
+            statusLabel.text = ""
+        }
+
+        for (i, target) in liveTargets.enumerated() where i < 3 {
+            let flat = target.replacingOccurrences(of: "\n", with: " ")
+            let preview = String(flat.prefix(34)) + (flat.count > 34 ? "…" : "")
+            let title = i == 0 ? "读屏幕分析：「\(preview)」" : "回复更早：「\(preview)」"
+            liveStack.addArrangedSubview(makeLiveButton(title: title, primary: i == 0, target: target))
+        }
+
+        heightConstraint.constant = liveTargets.isEmpty ? 132 : (liveTargets.count >= 3 ? 214 : 186)
 
         stack.arrangedSubviews.forEach { $0.removeFromSuperview() }
 
         if replies.isEmpty {
             emptyLabel.isHidden = false
             emptyLabel.text = fresh
-                ? "还没有候选回复。\n先到 Jev App 里分析一段对话。"
+                ? "还没有候选回复。\n先到 Jev App 里分析一段对话，或点上面的读屏按钮。"
                 : "候选回复太旧了，重新分析一次吧。"
             headerLabel.text = "Jev 回复"
             return
@@ -132,6 +217,25 @@ class KeyboardViewController: UIInputViewController {
         for (i, reply) in replies.enumerated() {
             stack.addArrangedSubview(makeCard(reply, index: i))
         }
+    }
+
+    private func makeLiveButton(title: String, primary: Bool, target: String) -> UIButton {
+        let button = UIButton(type: .system)
+        button.setTitle(title, for: .normal)
+        button.titleLabel?.font = .systemFont(ofSize: 13, weight: primary ? .semibold : .regular)
+        button.titleLabel?.numberOfLines = 2
+        button.contentHorizontalAlignment = .leading
+        button.contentEdgeInsets = UIEdgeInsets(top: 7, left: 11, bottom: 7, right: 11)
+        button.backgroundColor = primary ? UIColor.tintColor.withAlphaComponent(0.16) : UIColor.systemBackground
+        button.layer.cornerRadius = 9
+        button.layer.borderWidth = primary ? 1 : 0.5
+        button.layer.borderColor = (primary ? UIColor.tintColor.withAlphaComponent(0.5)
+                                    : UIColor.separator).cgColor
+        button.setTitleColor(primary ? UIColor.tintColor : UIColor.label, for: .normal)
+        button.accessibilityIdentifier = target
+        button.addTarget(self, action: #selector(analyzeLiveTarget(_:)), for: .touchUpInside)
+        button.heightAnchor.constraint(greaterThanOrEqualToConstant: primary ? 38 : 32).isActive = true
+        return button
     }
 
     private func makeCard(_ reply: SharedPayload.KeyboardReply, index: Int) -> UIView {
@@ -159,6 +263,37 @@ class KeyboardViewController: UIInputViewController {
         return button
     }
 
+    // MARK: - Live analysis
+
+    @objc private func analyzeLiveTarget(_ sender: UIButton) {
+        guard !analyzing, let target = sender.accessibilityIdentifier, !target.isEmpty else { return }
+        guard let config = KeyboardRuntime.load() else {
+            statusLabel.text = "还没同步接口配置，先打开 Jev 助手分析一次"
+            return
+        }
+        analyzing = true
+        let snap = LiveStore.load()
+        let context = snap?.contextText
+        lastSignature = ""
+        reload()
+
+        Task { [weak self] in
+            let result = await KeyboardAnalyzer.analyze(target: target, context: context, config: config)
+            guard let self else { return }
+            self.analyzing = false
+            self.lastSignature = ""
+            switch result {
+            case .success(let replies):
+                self.statusLabel.text = "读屏候选已就绪 · 点一下填入输入框"
+                self.replies = replies
+                self.reload()
+            case .failure(let message):
+                self.statusLabel.text = "分析失败：\(message)"
+                self.reload()
+            }
+        }
+    }
+
     // MARK: - Insertion
 
     /// Insert the candidate into the host app's text field.
@@ -171,8 +306,6 @@ class KeyboardViewController: UIInputViewController {
         let text = replies[sender.tag].text
         textDocumentProxy.insertText(text)
 
-        // Brief confirmation on the card itself; no alert, which would steal
-        // focus from the host app's text field.
         let original = sender.title(for: .normal)
         sender.setTitle("已填入 ✓", for: .normal)
         sender.isEnabled = false

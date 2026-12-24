@@ -372,3 +372,19 @@ enum Presets {
         .init(name: "通义兼容", baseUrl: dashscopeBase, model: dashscopeVisionModel),
     ]
 }
+
+extension Prefs {
+    var judgeConfig: JudgeConfig {
+        JudgeConfig(endpoint: judgeEndpoint(), key: judgeKey, model: judgeModel,
+                    mode: JudgeConfig.Mode(rawValue: judgeMode) ?? .jevDecisions)
+    }
+
+    var replyConfig: ReplyConfig {
+        ReplyConfig(endpoint: replyEndpoint(), key: effectiveReplyKey,
+                    model: replyModel, historyCount: contextHistoryCount)
+    }
+
+    var visionConfig: VisionConfig {
+        VisionConfig(endpoint: visionEndpoint(), key: effectiveVisionKey, model: visionModel)
+    }
+}

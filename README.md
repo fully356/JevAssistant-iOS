@@ -12,7 +12,7 @@ Android 能用无障碍服务读屏幕上其他 App 的聊天，能用悬浮窗�
 
 | 能力 | Android | iOS |
 |---|---|---|
-| 读聊天内容 | 无障碍服务读节点树 | **分享扩展**（选中消息 → 分享 → Jev）／**剪贴板**／**截图 OCR** |
+| 读聊天内容 | 无障碍服务读节点树 | **分享扩展**（选中消息 → 分享 → Jev）／**剪贴板**／**截图 OCR**／**直播读屏**（ReplayKit + 本地 OCR） |
 | 图文识别 | ML Kit 离线中文模型 | **Apple Vision**（同样离线，系统自带，不增包体） |
 | 看到分析结果 | 盖在微信上的悬浮窗 | **App 内原生界面**（系统不允许跨 App 悬浮窗） |
 | 填进输入框 | `ACTION_SET_TEXT` | **自定义键盘**（App Group 读候选，点一下直接插进输入框）／剪贴板 |
@@ -101,7 +101,7 @@ xcodebuild -project JevAssistant.xcodeproj -scheme JevAssistant \
 | 长对话分享 | ✅ | 超过约 6000 字符改走剪贴板（会占用你的剪贴板） |
 | **键盘「填进输入框」** | ✅ | 2026-12-24 真机实测：免费 Apple ID 可以签发 App Group，键盘已启用 |
 
-**关于 App Group 的更正**：早期版本认定免费 Personal Team 不能 provision App Groups，把键盘锁在 `Disabled/JevKeyboard/`。实测证伪——免费账号签发出来的描述文件里明确带 `com.apple.security.application-groups = group.com.fullyzhang.jevassistant`。主 App 与键盘共用这个容器，只传最近一次排序好的候选，不传密钥和知识库。
+**关于 App Group 的更正**：早期版本认定免费 Personal Team 不能 provision App Groups，把键盘锁在 `Disabled/JevKeyboard/`。实测证伪——免费账号签发出来的描述文件里明确带 `com.apple.security.application-groups = group.com.fullyzhang.jevassistant`。主 App、键盘与广播扩展共用这个容器：广播扩展只写屏幕 OCR 快照（无网络、无密钥）；主 App 写候选回复，以及供键盘跑直播分析用的接口配置与知识库摘要。
 
 启用键盘（一次性）：设置 → 通用 → 键盘 → 添加新键盘 → 选「Jev 回复」→ 点进该键盘打开「允许完全访问」。之后在聊天输入框切到它，点候选直接填入，**发送仍由你手动完成**。
 
@@ -113,7 +113,7 @@ xcodebuild -project JevAssistant.xcodeproj -scheme JevAssistant \
 
 ---
 
-## 三种把对话喂进去的方式
+## 四种把对话喂进去的方式
 
 ### 1. 分享（推荐）
 
@@ -136,6 +136,20 @@ xcodebuild -project JevAssistant.xcodeproj -scheme JevAssistant \
 设置 → 导入 → 从相册选截图。用 **Apple Vision 本机识别**，免费、离线、图片不出手机。
 
 截图里我/对方是靠气泡左右位置猜的，**猜不准的时候会弹确认页让你选**，不会闷头分析错的对象。
+
+### 4. 直播读屏（免复制）
+
+App 底部「直播」→ 点系统广播按钮 → 系统面板选「Jev 直播」→ 开始广播 → 切到微信停在聊天界面几秒。
+
+广播扩展每 2 秒取一帧，先缩成 720 宽灰度图，再用 Apple Vision 在本机识别文字、按气泡左右位置分组，把快照写进 App Group。之后在微信输入框切到「Jev 回复」键盘，顶部会出现「读屏幕分析：「…」」和最多两条「回复更早」，点一下就直接出候选、再点一下插入输入框——**全程不用长按复制，也不用切回 App**。也可以回「直播」页点「用这段对话分析」。
+
+三条硬约束（决定实现，不是偷懒）：
+
+- **广播扩展只有约 50MB 内存上限**：扩展里只做 OCR 和落盘，绝不发 LLM 请求；帧先降采样，全程 `autoreleasepool`。
+- **主 App 在后台会被挂起**：所以键盘才是主出口，由键盘复用同一套判断/起草/排序客户端跑分析；主 App 在分析前把接口配置和知识库摘要同步到 App Group 供键盘使用。
+- **按 App 白名单读屏 iOS 做不到**：系统不暴露当前前台 App。改用会话门控——只有两侧气泡同框（或与上一会话帧有共同内容）的画面才产生识别内容，其他画面只留心跳；主 App 直播页和键盘展开时也会自报状态，避免把自家 UI 识别回去形成自反馈。
+
+首次启动广播时状态栏有系统紫色录屏胶囊，控制中心可随时停止；快照 150 秒无心跳自动失效。不开广播也能在「直播」页用示例聊天图自检 OCR 与左右分边。系统广播面板**只能真机真人点按**触发（模拟器不支持，iOS 26 起合成事件也不弹）。
 
 ---
 
@@ -203,6 +217,8 @@ xcodebuild -project JevAssistant.xcodeproj -scheme JevAssistant \
 - 聊天内容只在分析的那一刻发给你自己配置的接口，**项目没有任何自建服务器**。
 - 历史默认关闭；开了也只写进 App 沙盒。
 - 分享扩展**读不到密钥**——钥匙串是按 App 隔离的，扩展只负责把文字递过来。
+- 广播扩展**不联网、读不到密钥**，只把本地 OCR 结果写进 App Group。
+- 键盘要在直播模式下直接出候选，需要「允许完全访问」；主 App 会把接口配置和知识库摘要同步到 App Group 供它使用（仍不上传聊天日志全文，且密钥只在你自己的设备与 App Group 容器内）。
 
 ---
 
@@ -222,11 +238,13 @@ JevAssistant/
 │   ├── API/          JevQuestions（7 道题，逐字移植）· Judge/Reply/Vision 三路客户端 · HttpJson
 │   ├── Core/         Prefs · Keychain · KbStore（JSON 原子写 + 备份）· ContextBuilder · AnalysisEngine
 │   │                 FillerFilter · AnalysisCache · VoiceProfile · StyleLibrary · BackupService · SigningStatus
-│   ├── Capture/      ChatTextParser（四种格式）· ScreenshotOCR（Vision 框架 + 气泡分组）
+│   │                 SharedPayload · ChatBubbleLayout · LiveCapture · KeyboardRuntime · KeyboardConfigPublisher
+│   ├── Capture/      ChatTextParser（四种格式）· ScreenshotOCR（Vision 框架）
 │   ├── Models/       Msg · ChatSnapshot · Analysis · Note · Contact · LogEntry · ChatContext
-│   └── UI/           AnalyzeView · ResultView · SpeakerConfirmView · KnowledgeView · SettingsView · BackupViews
+│   └── UI/           AnalyzeView · LiveView · ResultView · SpeakerConfirmView · KnowledgeView · SettingsView · BackupViews
 ├── JevShare/         分享扩展
-├── JevKeyboard/      自定义键盘（App Group 读候选，直接插入输入框）
+├── JevKeyboard/      自定义键盘（App Group 读候选 / 直播快照，直接插入输入框）
+├── JevLive/          广播上传扩展（每 2 秒本地 OCR → 会话门控 → App Group 快照）
 ├── Disabled/         历史停用的 entitlement 模板与更正说明
 └── JevAssistantTests/  单元测试
 ```
@@ -266,6 +284,8 @@ xcodebuild test -project JevAssistant.xcodeproj -scheme JevAssistant \
 - **EnhancementTests** — 省流判定（整屏应付消息才跳过）、缓存的指纹与时效失效、口吻画像的证据门槛、群聊标题识别、备份 JSON 往返与不带密钥的模板。
 - **SigningStatusTests** — 描述文件 plist 剥离、到期时间与剩余天数、临期/过期阈值、无描述文件时的降级文案。
 - **DraftingEnhancementTests** — 12 种话术的护栏与槽位解析、语言检测与跟随、动态候选条数、1–6 条候选的排序键、HTTP 退避预算、新增判断预设的 URL 拼接、草稿设置进备份与缓存指纹。
+- **SharedPayloadTests** — 主 App 与键盘之间的候选传递、时效与清空。
+- **LiveCaptureTests** — 直播 OCR 的 UI 词/时间清洗、双侧会话门控与延续判定、模糊去重与 recent 合并、快照待回目标与前文提取、键盘配置 JSON 往返。
 
 ### 移植保真度
 
@@ -283,6 +303,7 @@ xcodebuild test -project JevAssistant.xcodeproj -scheme JevAssistant \
 - **Jev 主训练语言是英文**，题目用英文写、聊天内容保留中文原样。建议拿自己的真实对话校准一批（见原项目的 `tools/jev/`）。
 - **免费 Apple ID 签的 App 7 天过期**，重新 Run 一次即可，数据不丢。
 - **长对话分享会占用剪贴板**（URL 装不下时），分享完可以先粘回别处。
+- **直播读屏要真机真人点一次系统广播面板**；无法按 App 白名单限制读屏（iOS 不提供前台 App 查询），靠会话门控收口；键盘读屏分析需先打开 Jev 助手让主 App 同步一次接口配置。
 
 ---
 

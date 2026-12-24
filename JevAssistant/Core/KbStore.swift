@@ -544,9 +544,7 @@ final class KbStore {
         return stripZeroWidth(s).trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
     }
 
-    static func newId() -> String {
-        String(UUID().uuidString.replacingOccurrences(of: "-", with: "").prefix(12))
-    }
+    static func newId() -> String { KbId.make() }
 }
 
 private extension NSLock {
