@@ -25,12 +25,18 @@ final class LiveCaptureTests: XCTestCase {
             line("20:31", y: 0.70, x: 0.46, width: 0.08),
             line("发送", y: 0.02, x: 0.45, width: 0.1),
             line("读屏幕分析", y: 0.10, x: 0.1, width: 0.3),
+            line("广播 开", y: 0.11, x: 0.1, width: 0.2),
+            line("广播读屏已关", y: 0.12, x: 0.1, width: 0.3),
             line("在吗，周末的方案看了没", y: 0.55, x: 0.05, width: 0.4),
         ]
         let parsed = LiveParser.parse(lines)
         XCTAssertEqual(parsed.count, 1)
         XCTAssertEqual(parsed.first?.text, "在吗，周末的方案看了没")
         XCTAssertEqual(parsed.first?.side, "other")
+    }
+
+    func testKeyboardLiveEnabledDefaultsOn() {
+        XCTAssertTrue(LiveStore.keyboardLiveEnabled)
     }
 
     func testTwoSidedChatIsDetected() {

@@ -1,4 +1,5 @@
 import UIKit
+import ReplayKit
 
 /// The custom keyboard: the iOS answer to the Android build's `ACTION_SET_TEXT`.
 ///
@@ -18,6 +19,11 @@ class KeyboardViewController: UIInputViewController {
 
     private let headerLabel = UILabel()
     private let statusLabel = UILabel()
+    private let broadcastToggle = UIButton(type: .system)
+    private let broadcastRow = UIView()
+    private let broadcastHint = UILabel()
+    private var broadcastPicker: RPSystemBroadcastPickerView?
+    private var broadcastRowHeight: NSLayoutConstraint!
     private let liveStack = UIStackView()
     private let stack = UIStackView()
     private let scroll = UIScrollView()
@@ -64,11 +70,17 @@ class KeyboardViewController: UIInputViewController {
 
     private func tick() {
         reportPanelHeight()
+        let enabled = LiveStore.keyboardLiveEnabled
         let snap = LiveStore.load()
         let fresh = snap.map(LiveStore.isFresh) ?? false
-        let primary = fresh ? (snap?.latestIncoming ?? snap?.recent.first) : nil
-        let targets = fresh ? Array((snap?.recent ?? []).prefix(3)) : []
-        let sig = "\(fresh)|\(primary ?? "-")|\(targets.joined(separator: "||"))|\(analyzing)"
+        let primary = (enabled && fresh) ? (snap?.latestIncoming ?? snap?.recent.first) : nil
+        let targets = (enabled && fresh) ? Array((snap?.recent ?? []).prefix(3)) : []
+        // 广播一启动就自动收起系统选择器行，不用用户再点一次。
+        if fresh, !broadcastRow.isHidden {
+            broadcastRow.isHidden = true
+            broadcastRowHeight.constant = 0
+        }
+        let sig = "\(enabled)|\(fresh)|\(primary ?? "-")|\(targets.joined(separator: "||"))|\(analyzing)|\(broadcastRow.isHidden)"
         guard sig != lastSignature else { return }
         lastSignature = sig
         liveTargets = targets
@@ -77,10 +89,12 @@ class KeyboardViewController: UIInputViewController {
 
     /// Tell the broadcast extension how much of the screen the keyboard covers,
     /// so it can raise the bottom crop and avoid OCR-ing our own buttons.
+    /// 关掉广播读屏时上报 0，扩展不必为键盘留裁剪。
     private func reportPanelHeight() {
         let screenH = UIScreen.main.bounds.height
         guard screenH > 0 else { return }
-        LiveStore.setKeyboardPanel(fraction: Double(view.frame.height / screenH))
+        let fraction = LiveStore.keyboardLiveEnabled ? Double(view.frame.height / screenH) : 0
+        LiveStore.setKeyboardPanel(fraction: fraction)
     }
 
     // MARK: - UI
@@ -98,6 +112,13 @@ class KeyboardViewController: UIInputViewController {
         statusLabel.numberOfLines = 1
         statusLabel.translatesAutoresizingMaskIntoConstraints = false
 
+        broadcastToggle.titleLabel?.font = .systemFont(ofSize: 11, weight: .semibold)
+        broadcastToggle.contentEdgeInsets = UIEdgeInsets(top: 2, left: 7, bottom: 2, right: 7)
+        broadcastToggle.layer.cornerRadius = 7
+        broadcastToggle.translatesAutoresizingMaskIntoConstraints = false
+        broadcastToggle.addTarget(self, action: #selector(toggleBroadcast(_:)), for: .touchUpInside)
+        broadcastToggle.accessibilityIdentifier = "broadcastToggle"
+
         nextKeyboardButton.setImage(UIImage(systemName: "globe"), for: .normal)
         nextKeyboardButton.addTarget(self, action: #selector(advanceToNextInputMode), for: .touchUpInside)
         nextKeyboardButton.translatesAutoresizingMaskIntoConstraints = false
@@ -105,7 +126,21 @@ class KeyboardViewController: UIInputViewController {
         let header = UIView()
         header.translatesAutoresizingMaskIntoConstraints = false
         header.addSubview(headerLabel)
+        header.addSubview(broadcastToggle)
         header.addSubview(nextKeyboardButton)
+
+        broadcastHint.font = .preferredFont(forTextStyle: .caption2)
+        broadcastHint.textColor = .secondaryLabel
+        broadcastHint.numberOfLines = 2
+        broadcastHint.translatesAutoresizingMaskIntoConstraints = false
+        broadcastHint.text = "点左侧系统按钮开始广播；若没反应，回 Jev 助手 → 直播页开启"
+
+        broadcastRow.isHidden = true
+        broadcastRow.translatesAutoresizingMaskIntoConstraints = false
+        let picker = makeBroadcastPicker()
+        broadcastPicker = picker
+        broadcastRow.addSubview(picker)
+        broadcastRow.addSubview(broadcastHint)
 
         liveStack.axis = .vertical
         liveStack.spacing = 5
@@ -127,12 +162,14 @@ class KeyboardViewController: UIInputViewController {
 
         view.addSubview(header)
         view.addSubview(statusLabel)
+        view.addSubview(broadcastRow)
         view.addSubview(liveStack)
         view.addSubview(scroll)
         view.addSubview(emptyLabel)
 
         heightConstraint = view.heightAnchor.constraint(equalToConstant: 132)
         heightConstraint.priority = .defaultHigh
+        broadcastRowHeight = broadcastRow.heightAnchor.constraint(equalToConstant: 0)
 
         NSLayoutConstraint.activate([
             heightConstraint,
@@ -143,8 +180,11 @@ class KeyboardViewController: UIInputViewController {
 
             headerLabel.leadingAnchor.constraint(equalTo: header.leadingAnchor),
             headerLabel.centerYAnchor.constraint(equalTo: header.centerYAnchor),
-            headerLabel.trailingAnchor.constraint(lessThanOrEqualTo: nextKeyboardButton.leadingAnchor,
+            headerLabel.trailingAnchor.constraint(lessThanOrEqualTo: broadcastToggle.leadingAnchor,
                                                   constant: -8),
+            broadcastToggle.trailingAnchor.constraint(equalTo: nextKeyboardButton.leadingAnchor,
+                                                      constant: -6),
+            broadcastToggle.centerYAnchor.constraint(equalTo: header.centerYAnchor),
             nextKeyboardButton.trailingAnchor.constraint(equalTo: header.trailingAnchor),
             nextKeyboardButton.centerYAnchor.constraint(equalTo: header.centerYAnchor),
             nextKeyboardButton.widthAnchor.constraint(equalToConstant: 32),
@@ -153,7 +193,20 @@ class KeyboardViewController: UIInputViewController {
             statusLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 12),
             statusLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -12),
 
-            liveStack.topAnchor.constraint(equalTo: statusLabel.bottomAnchor, constant: 4),
+            broadcastRow.topAnchor.constraint(equalTo: statusLabel.bottomAnchor, constant: 2),
+            broadcastRow.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 10),
+            broadcastRow.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -10),
+            broadcastRowHeight,
+
+            picker.leadingAnchor.constraint(equalTo: broadcastRow.leadingAnchor),
+            picker.centerYAnchor.constraint(equalTo: broadcastRow.centerYAnchor),
+            picker.widthAnchor.constraint(equalToConstant: 52),
+            picker.heightAnchor.constraint(equalToConstant: 36),
+            broadcastHint.leadingAnchor.constraint(equalTo: picker.trailingAnchor, constant: 6),
+            broadcastHint.trailingAnchor.constraint(equalTo: broadcastRow.trailingAnchor),
+            broadcastHint.centerYAnchor.constraint(equalTo: broadcastRow.centerYAnchor),
+
+            liveStack.topAnchor.constraint(equalTo: broadcastRow.bottomAnchor, constant: 4),
             liveStack.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 10),
             liveStack.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -10),
 
@@ -175,14 +228,44 @@ class KeyboardViewController: UIInputViewController {
         ])
     }
 
+    /// RPSystemBroadcastPickerView must have a non-zero frame at init, or its
+    /// internal button lays out at (inf, inf, 0, 0) and can never be tapped.
+    /// preferredExtension must equal the broadcast upload extension's bundle ID.
+    private func makeBroadcastPicker() -> RPSystemBroadcastPickerView {
+        let picker = RPSystemBroadcastPickerView(frame: CGRect(x: 0, y: 0, width: 52, height: 36))
+        picker.showsMicrophoneButton = false
+        let mainBundle = (Bundle.main.bundleIdentifier ?? "").replacingOccurrences(of: ".keyboard", with: "")
+        picker.preferredExtension = Bundle.main.object(forInfoDictionaryKey: "JevBroadcastExtension") as? String
+            ?? (mainBundle.isEmpty ? nil : mainBundle + ".live")
+        picker.isAccessibilityElement = true
+        picker.accessibilityIdentifier = "broadcastPicker"
+        picker.accessibilityLabel = "开始屏幕广播"
+        return picker
+    }
+
     private func reload() {
         let (items, analysisLine, age) = SharedPayload.replies()
         let fresh = age < 7200
         replies = fresh ? items : []
 
+        let enabled = LiveStore.keyboardLiveEnabled
+        let listening = enabled && LiveStore.isListening
+
         liveStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
-        let listening = LiveStore.isListening
-        if analyzing {
+
+        let toggleTitle = !enabled ? "广播 关" : (listening ? "广播 开" : "广播")
+        broadcastToggle.setTitle(toggleTitle, for: .normal)
+        broadcastToggle.backgroundColor = listening
+            ? UIColor.systemGreen.withAlphaComponent(0.18)
+            : (enabled ? UIColor.tintColor.withAlphaComponent(0.12) : UIColor.tertiarySystemFill)
+        broadcastToggle.setTitleColor(listening ? .systemGreen : (enabled ? .tintColor : .secondaryLabel),
+                                      for: .normal)
+        broadcastToggle.layer.borderWidth = listening ? 1 : 0
+        broadcastToggle.layer.borderColor = UIColor.systemGreen.withAlphaComponent(0.5).cgColor
+
+        if !enabled {
+            statusLabel.text = "广播读屏已关 · 点右上角「广播」重新打开"
+        } else if analyzing {
             statusLabel.text = "直播监听中 · 正在分析屏幕对话…"
         } else if !liveTargets.isEmpty {
             statusLabel.text = "直播监听中 · 免复制，点上面的按钮直接分析"
@@ -199,20 +282,29 @@ class KeyboardViewController: UIInputViewController {
             liveStack.addArrangedSubview(makeLiveButton(title: title, primary: i == 0, target: target))
         }
 
-        heightConstraint.constant = liveTargets.isEmpty ? 132 : (liveTargets.count >= 3 ? 214 : 186)
+        let pickerVisible = enabled && !broadcastRow.isHidden
+        broadcastRowHeight.constant = pickerVisible ? 38 : 0
+        headerLabel.text = enabled ? (analysisLine.isEmpty ? "Jev 回复" : "Jev · \(analysisLine)") : "Jev 回复"
+
+        if !pickerVisible {
+            heightConstraint.constant = !enabled ? 108
+                : (liveTargets.isEmpty ? 132 : (liveTargets.count >= 3 ? 214 : 186))
+        } else {
+            heightConstraint.constant = 182
+        }
 
         stack.arrangedSubviews.forEach { $0.removeFromSuperview() }
 
         if replies.isEmpty {
             emptyLabel.isHidden = false
-            emptyLabel.text = fresh
-                ? "还没有候选回复。\n先到 Jev App 里分析一段对话，或点上面的读屏按钮。"
-                : "候选回复太旧了，重新分析一次吧。"
-            headerLabel.text = "Jev 回复"
+            emptyLabel.text = !enabled
+                ? "广播读屏已关。\n候选回复仍可点选填入输入框。"
+                : (fresh
+                   ? "还没有候选回复。\n先到 Jev App 里分析一段对话，或点上面的读屏按钮。"
+                   : "候选回复太旧了，重新分析一次吧。")
             return
         }
         emptyLabel.isHidden = true
-        headerLabel.text = analysisLine.isEmpty ? "Jev 候选回复" : "Jev · \(analysisLine)"
 
         for (i, reply) in replies.enumerated() {
             stack.addArrangedSubview(makeCard(reply, index: i))
@@ -263,10 +355,28 @@ class KeyboardViewController: UIInputViewController {
         return button
     }
 
+    // MARK: - Broadcast toggle
+
+    @objc private func toggleBroadcast(_ sender: UIButton) {
+        let enabled = !LiveStore.keyboardLiveEnabled
+        LiveStore.setKeyboardLiveEnabled(enabled)
+        if enabled && !LiveStore.isListening {
+            // 尝试直接从键盘拉起系统广播选择器；iOS 若不允许从扩展弹面板，
+            // 这行提示会告诉用户去主 App 的直播页开启。
+            broadcastRow.isHidden = false
+        } else {
+            broadcastRow.isHidden = true
+        }
+        lastSignature = ""
+        reportPanelHeight()
+        reload()
+    }
+
     // MARK: - Live analysis
 
     @objc private func analyzeLiveTarget(_ sender: UIButton) {
-        guard !analyzing, let target = sender.accessibilityIdentifier, !target.isEmpty else { return }
+        guard !analyzing, LiveStore.keyboardLiveEnabled,
+              let target = sender.accessibilityIdentifier, !target.isEmpty else { return }
         guard let config = KeyboardRuntime.load() else {
             statusLabel.text = "还没同步接口配置，先打开 Jev 助手分析一次"
             return

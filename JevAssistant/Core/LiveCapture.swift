@@ -76,6 +76,7 @@ enum LiveParser {
         "识别结果", "待回", "自检", "换一批", "重试", "取消", "清空", "复制",
         "Jev 助手", "Jev 回复", "Jev 候选回复", "候选已就绪", "读屏幕分析",
         "还没有候选回复", "允许完全访问", "开始广播", "停止广播", "风险",
+        "广播", "广播 开", "广播 关", "广播读屏已关",
     ]
 
     private static let timePattern = try? NSRegularExpression(pattern:
@@ -233,6 +234,18 @@ enum LiveStore {
     private static let keyboardPanelKey = "jev.live.keyboardPanel.v1"
     private static let appLiveVisibleKey = "jev.live.appVisible.v1"
     private static let diagKey = "jev.live.diag.v1"
+    private static let keyboardEnabledKey = "jev.live.keyboardEnabled.v1"
+
+    /// 键盘上的广播读屏总开关（默认开，保持老用户行为）。
+    /// 关掉后键盘不显示读屏按钮、不轮询快照、也不上报面板高度；
+    /// 系统广播本身由 iOS 控制中心管理，这里控制的是键盘侧的读屏接入。
+    static func setKeyboardLiveEnabled(_ enabled: Bool) {
+        defaults?.set(enabled, forKey: keyboardEnabledKey)
+    }
+
+    static var keyboardLiveEnabled: Bool {
+        defaults?.object(forKey: keyboardEnabledKey) as? Bool ?? true
+    }
 
     /// 键盘面板高度占整屏比例，扩展据此抬高底部裁剪，避免把键盘按钮识别成消息。
     static func setKeyboardPanel(fraction: Double) {
